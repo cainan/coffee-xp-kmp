@@ -1,0 +1,8 @@
+// Install a separate app for store capture without changing the production ID.
+gradle.beforeProject { p ->
+    p.plugins.withId('com.android.application') {
+        p.extensions.getByName('androidComponents').finalizeDsl { android ->
+            android.defaultConfig.applicationId = 'com.cso.coffeexp.storecapture'
+        }
+    }
+}
